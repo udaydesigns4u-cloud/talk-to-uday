@@ -295,7 +295,7 @@ a:focus-visible { outline: 3px solid var(--red-bright); outline-offset: 3px; }
 .stat { display: flex; align-items: baseline; gap: 1rem; min-width: 0; background: var(--dark-2); border-top: 4px solid var(--red); border-radius: 14px; padding: 1rem 1.25rem; }
 .stat strong { display: block; flex: none; font-size: clamp(1.6rem, 6vw, 2.25rem); font-weight: 800; color: #fff; line-height: 1.05; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .stat strong small { display: block; font-size: max(.75rem, .42em); font-weight: 700; letter-spacing: .02em; color: var(--on-dark-soft); line-height: 1.3; }
-.stat span { font-size: .9375rem; color: var(--on-dark-soft); line-height: 1.4; overflow-wrap: anywhere; }
+.stat > span { font-size: .9375rem; color: var(--on-dark-soft); line-height: 1.4; overflow-wrap: anywhere; }
 @keyframes rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
 
 /* Mobile call button: on a phone the hero's "Contact me" text button becomes a red "Call now" pill button, the same size and shape as the WhatsApp button, that dials the number. The desktop keeps the text button. Screen only, so the print version is unchanged. */
@@ -516,7 +516,7 @@ a:focus-visible { outline: 3px solid var(--red-bright); outline-offset: 3px; }
   .stat { flex-direction: column; gap: 1mm; padding: 3mm 3.5mm; border-radius: 3mm; border-top-width: 3px; }
   .stat strong { font-size: 16pt; }
   .stat strong small { font-size: 8pt; }
-  .stat span { font-size: 8.5pt; }
+  .stat > span { font-size: 8.5pt; }
 
   /* Sections: one column, each block kept whole */
   .services, .band, .contact, .enquiry-intro { break-inside: avoid; }
@@ -676,6 +676,107 @@ a:focus-visible { outline: 3px solid var(--red-bright); outline-offset: 3px; }
 .faq-item { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 1rem 1.2rem; min-width: 0; }
 .faq-item h3 { font-size: 1.05rem; margin: 0 0 .4rem; }
 .faq-item p { margin: 0; color: var(--ink); line-height: 1.55; overflow-wrap: anywhere; }
+
+/* Motion pass: scroll progress bar, hero entrance with a word-by-word headline, floating shapes, a looping keyword strip, card reveals with a short stagger, a soft tilt and light on cards, count-up on the real figures, a marker sweep on the Telugu service and slow background drift. Screen only. Movement sits inside the no-preference query, and the script adds its classes only when motion is allowed, so reduced-motion visitors and visitors without JavaScript see the same page, still and complete. */
+html { scroll-padding-top: 5.5rem; }
+.scroll-progress { display: none; }
+@media screen {
+  .scroll-progress { display: block; position: fixed; left: 0; top: 0; right: 0; height: 3px; background: linear-gradient(90deg, var(--red), var(--red-bright)); transform: scaleX(0); transform-origin: 0 50%; z-index: 20; pointer-events: none; }
+  .site-nav nav a { position: relative; }
+  .site-nav nav a::after { content: ""; position: absolute; left: .85rem; right: .85rem; bottom: .3rem; height: 2px; border-radius: 2px; background: var(--red); transform: scaleX(0); transform-origin: 0 50%; transition: transform .25s ease; }
+  .site-nav nav a:hover::after, .site-nav nav a:focus-visible::after { transform: scaleX(1); }
+  .eyebrow::before { transform-origin: 0 50%; }
+  .services, .contact { position: relative; overflow: hidden; }
+  .services .wrap, .contact .wrap { position: relative; z-index: 1; }
+
+  /* Keyword strip under the hero. Wraps neatly when it does not move. */
+  .marquee { background: var(--dark-2); border-top: 3px solid var(--red); border-bottom: 1px solid rgba(255, 255, 255, .08); overflow: hidden; }
+  .mq-inner { display: flex; flex-wrap: wrap; justify-content: center; }
+  .mq-track { list-style: none; margin: 0; padding: .95rem 0; display: flex; flex-wrap: wrap; justify-content: center; }
+  .mq-track li { display: flex; align-items: center; gap: 1.1rem; padding: 0 1.1rem; color: #fff; font-weight: 800; font-size: 1.05rem; letter-spacing: .01em; line-height: 1.4; white-space: nowrap; }
+  .mq-track li::after { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--red-bright); flex: none; }
+
+  /* Cards: a soft tilt and a light that follows the pointer (set by the script on mouse screens) */
+  .tilt { position: relative; }
+  li.tilt { transition: transform .35s ease, translate .25s ease, box-shadow .25s ease; }
+  .tilt::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .3s ease; background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(200, 16, 46, .13), transparent 60%); }
+
+  /* Telugu service: a red marker that sweeps under the title. The marker is inline, so a title that wraps gets one band per line. Card titles are balanced so a single word is not left alone on its line. */
+  .svc-text strong { text-wrap: balance; }
+  .hl { display: inline; -webkit-box-decoration-break: clone; box-decoration-break: clone; background-image: linear-gradient(transparent 56%, rgba(255, 99, 116, .42) 56%, rgba(255, 99, 116, .42) 92%, transparent 92%); background-repeat: no-repeat; background-size: 100% 100%; }
+
+  /* Primary buttons: a light sweep on the red and WhatsApp pills */
+  .btn-red, .btn-whatsapp { position: relative; overflow: hidden; }
+  .btn-red::after, .btn-whatsapp::after { content: ""; position: absolute; top: 0; bottom: 0; left: -60%; width: 40%; background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .38), transparent); transform: skewX(-18deg); pointer-events: none; }
+}
+@media screen and (hover: hover) {
+  .tilt:hover::after { opacity: 1; }
+  .btn-red:hover::after, .btn-whatsapp:hover::after { animation: btn-shine .8s ease; }
+  li.svc.tilt:hover .hl { animation: hl-sweep .9s ease-out backwards; }
+  .marquee:hover .mq-inner { animation-play-state: paused; }
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  /* Hero entrance: the name rises word by word, then the role, the lines, the buttons and the three figures */
+  .hero .role { animation: hero-up .7s cubic-bezier(.2, .7, .2, 1) .3s backwards; }
+  .hero .lead { animation: hero-up .7s cubic-bezier(.2, .7, .2, 1) .42s backwards; }
+  .hero .actions { animation: hero-up .7s cubic-bezier(.2, .7, .2, 1) .54s backwards; }
+  .hero .stat { animation: hero-up .7s cubic-bezier(.2, .7, .2, 1) backwards; }
+  .hero .stat:nth-child(1) { animation-delay: .7s; }
+  .hero .stat:nth-child(2) { animation-delay: .8s; }
+  .hero .stat:nth-child(3) { animation-delay: .9s; }
+  .hero h1 .w { display: inline-block; overflow: hidden; vertical-align: top; padding: .08em 0 .14em; margin: -.08em 0 -.14em; }
+  .hero h1 .wi { display: inline-block; animation: word-up .9s cubic-bezier(.2, .7, .2, 1) backwards; animation-delay: calc(.05s + var(--i, 0) * .12s); }
+  .count { display: inline-block; }
+
+  /* Hero: a few soft shapes drift and turn behind the text */
+  .shape { position: absolute; left: var(--x); top: var(--y); width: var(--s); height: var(--s); z-index: 0; pointer-events: none; opacity: .55; animation: sh-float var(--d, 9s) ease-in-out infinite alternate; }
+  .shape.sh-ring { border: 2px solid rgba(255, 99, 116, .45); border-radius: 50%; }
+  .shape.sh-sq { border: 2px solid rgba(255, 255, 255, .16); border-radius: 14px; animation: sh-float var(--d, 9s) ease-in-out infinite alternate, sh-spin 26s linear infinite; }
+  .shape.sh-dot { border-radius: 50%; background: radial-gradient(circle, rgba(255, 99, 116, .6), rgba(255, 99, 116, 0) 70%); }
+
+  /* Keyword strip: two copies side by side, so the loop is seamless */
+  .marquee.mq-on .mq-inner { width: max-content; flex-wrap: nowrap; animation: mq-slide 34s linear infinite; }
+  .marquee.mq-on .mq-track { flex: none; flex-wrap: nowrap; }
+
+  /* Background drift: a faint dot field in services and a soft glow in the contact band */
+  .services::before { content: ""; position: absolute; inset: -40px; background-image: radial-gradient(rgba(200, 16, 46, .09) 1.2px, transparent 1.6px); background-size: 28px 28px; pointer-events: none; animation: dots-drift 26s linear infinite; }
+  .contact::before { content: ""; position: absolute; width: 70vmax; height: 70vmax; left: -28vmax; top: -34vmax; border-radius: 50%; background: radial-gradient(circle, rgba(200, 16, 46, .32), rgba(200, 16, 46, 0) 65%); pointer-events: none; animation: glow-drift 14s ease-in-out infinite alternate; }
+
+  /* Scroll reveal for cards: each one rises in, with a short stagger. Only once the script has marked the page as ready. */
+  .js-reveal .rv:not(.is-in) { opacity: 0; }
+  .rv.is-in { animation: rv-in .8s cubic-bezier(.2, .7, .2, 1) backwards; animation-delay: calc(var(--i, 0) * 80ms); }
+  .js-reveal .rv.is-in .hl { animation: hl-sweep 1.1s ease-out .5s backwards; }
+
+  /* Section eyebrows draw their red bar when the section comes in */
+  .eyebrow::before { transition: transform .9s ease .2s; }
+  .js-reveal .reveal:not(.is-in) .eyebrow::before { transform: scaleX(0); }
+}
+
+@keyframes hero-up { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+@keyframes word-up { from { transform: translateY(110%); } to { transform: none; } }
+@keyframes sh-float { from { translate: 0 0; } to { translate: 0 -22px; } }
+@keyframes sh-spin { to { rotate: 360deg; } }
+@keyframes mq-slide { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(-50%, 0, 0); } }
+@keyframes dots-drift { to { transform: translate3d(28px, 28px, 0); } }
+@keyframes glow-drift { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(12vmax, 8vmax, 0); } }
+@keyframes rv-in { from { opacity: 0; transform: translateY(24px) scale(.98); } to { opacity: 1; transform: none; } }
+@keyframes hl-sweep { from { background-size: 0% 100%; } to { background-size: 100% 100%; } }
+@keyframes btn-shine { from { transform: translateX(0) skewX(-18deg); } to { transform: translateX(400%) skewX(-18deg); } }
+@media screen {
+  .hero .wrap { position: relative; z-index: 1; }
+  .hero > .shape { position: absolute; }
+}
+@media screen and (max-width: 699px) {
+  /* Phones: fewer moving shapes, and the two slow background drifts stay still (the colour remains) */
+  .shape.sh-extra { display: none; }
+  .services::before, .contact::before { animation: none; }
+}
+@media print {
+  .marquee, .shape, .scroll-progress, .services::before, .contact::before, .tilt::after { display: none !important; }
+  .hero h1 .w { overflow: visible; padding: 0; margin: 0; }
+  .hero h1 .wi, .rv, .hero .role, .hero .lead, .hero .actions, .hero .stat { animation: none !important; opacity: 1 !important; transform: none !important; }
+}
 </style>
 </head>
 <body>
@@ -696,6 +797,10 @@ a:focus-visible { outline: 3px solid var(--red-bright); outline-offset: 3px; }
 </header>
 
 <header class="hero" id="top">
+  <span class="shape sh-ring" aria-hidden="true" style="--x:6%;--y:18%;--s:150px;--d:11s"></span>
+  <span class="shape sh-sq sh-extra" aria-hidden="true" style="--x:44%;--y:8%;--s:70px;--d:8s"></span>
+  <span class="shape sh-dot" aria-hidden="true" style="--x:88%;--y:70%;--s:90px;--d:12s"></span>
+  <span class="shape sh-ring sh-extra" aria-hidden="true" style="--x:60%;--y:78%;--s:54px;--d:9s"></span>
   <div class="wrap hero-grid">
     <div class="hero-photo">
       <div class="photo-frame">
@@ -714,13 +819,30 @@ a:focus-visible { outline: 3px solid var(--red-bright); outline-offset: 3px; }
         <a class="btn btn-red call-btn" href="tel:+919966109171"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>Call now</a>
       </div>
       <div class="stats">
-        <div class="stat"><strong>14+ <small>years</small></strong><span>of experience in digital marketing</span></div>
-        <div class="stat"><strong>300+</strong><span>clients served</span></div>
-        <div class="stat"><strong>₹3.3 <small>crore+</small></strong><span>in advertising investments managed</span></div>
+        <div class="stat"><strong><span class="count" data-to="14">14</span>+ <small>years</small></strong><span>of experience in digital marketing</span></div>
+        <div class="stat"><strong><span class="count" data-to="300">300</span>+</strong><span>clients served</span></div>
+        <div class="stat"><strong>₹<span class="count" data-to="3.3" data-dec="1">3.3</span> <small>crore+</small></strong><span>in advertising investments managed</span></div>
       </div>
     </div>
   </div>
 </header>
+
+<div class="marquee" aria-hidden="true">
+  <div class="mq-inner">
+    <ul class="mq-track">
+      <li>Google Ads</li>
+      <li>Meta Ads</li>
+      <li>YouTube Ads</li>
+      <li>SEO</li>
+      <li>Local SEO</li>
+      <li>WhatsApp Marketing</li>
+      <li>Social Media</li>
+      <li>Lead Generation</li>
+      <li>Telugu Voice Overs</li>
+      <li>Video Ads</li>
+    </ul>
+  </div>
+</div>
 
 <main>
   <section class="services" id="services">
@@ -801,7 +923,7 @@ a:focus-visible { outline: 3px solid var(--red-bright); outline-offset: 3px; }
           <li class="svc"><span class="svc-visual"><svg viewBox="0 0 160 92" aria-hidden="true" focusable="false"><path d="M28 14H132L96 50V76L64 84V50Z" fill="#ffffff" stroke="#16171b" stroke-width="2" stroke-linejoin="round"/><circle class="g-drop" cx="66" cy="24" r="5" fill="#c8102e"/><circle class="g-drop" style="animation-delay:-.7s" cx="80" cy="22" r="5" fill="#ff6374"/><circle class="g-drop" style="animation-delay:-1.4s" cx="94" cy="24" r="5" fill="#c8102e"/></svg></span><span class="svc-text"><strong>Lead Generation &amp; Conversion Optimization</strong><span class="svc-desc">Setting up clear ways for interested visitors to enquire, by form, call or WhatsApp.</span></span></li>
           <li class="svc"><span class="svc-visual"><svg viewBox="0 0 160 92" aria-hidden="true" focusable="false"><circle cx="66" cy="46" r="34" fill="none" stroke="#16171b" stroke-width="2"/><circle cx="66" cy="46" r="22" fill="none" stroke="#c8102e" stroke-width="3"/><circle class="g-beat" cx="66" cy="46" r="8" fill="#c8102e"/><g class="g-hit"><path d="M66 46L126 20" stroke="#16171b" stroke-width="3" stroke-linecap="round"/><path d="M118 16L126 20L122 28" fill="none" stroke="#16171b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g></svg></span><span class="svc-text"><strong>Digital Brand Positioning</strong><span class="svc-desc">Defining how your business is different and how it should be presented online.</span></span></li>
           <li class="svc"><span class="svc-visual"><svg viewBox="0 0 160 92" aria-hidden="true" focusable="false"><path d="M18 14V78H144" fill="none" stroke="#16171b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path class="g-draw" pathLength="100" d="M26 66L56 52L84 58L112 34L138 22" fill="none" stroke="#c8102e" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><circle class="g-blink" cx="138" cy="22" r="4.5" fill="#ff6374"/></svg></span><span class="svc-text"><strong>Marketing Analytics &amp; Performance Reporting</strong><span class="svc-desc">Tracking campaign results and explaining what the numbers mean in plain words.</span></span></li>
-          <li class="svc"><span class="svc-visual"><svg viewBox="0 0 160 92" aria-hidden="true" focusable="false"><rect x="16" y="14" width="88" height="64" rx="8" fill="#ffffff" stroke="#16171b" stroke-width="2"/><path class="g-beat" d="M46 30V60L72 45Z" fill="#c8102e"/><path d="M116 34C122 38 122 52 116 56M126 28C136 36 136 54 126 62" fill="none" stroke="#c8102e" stroke-width="3" stroke-linecap="round"/><rect class="g-wide" x="16" y="84" width="88" height="5" rx="2.5" fill="#c8102e"/></svg></span><span class="svc-text"><strong>Telugu Voice Over and Video Ads</strong><span class="svc-desc">Telugu audio ads, voice overs and video ads for local businesses, in the language their customers speak.</span></span></li>
+          <li class="svc"><span class="svc-visual"><svg viewBox="0 0 160 92" aria-hidden="true" focusable="false"><rect x="16" y="14" width="88" height="64" rx="8" fill="#ffffff" stroke="#16171b" stroke-width="2"/><path class="g-beat" d="M46 30V60L72 45Z" fill="#c8102e"/><path d="M116 34C122 38 122 52 116 56M126 28C136 36 136 54 126 62" fill="none" stroke="#c8102e" stroke-width="3" stroke-linecap="round"/><rect class="g-wide" x="16" y="84" width="88" height="5" rx="2.5" fill="#c8102e"/></svg></span><span class="svc-text"><strong><span class="hl">Telugu Voice Over and Video Ads</span></strong><span class="svc-desc">Telugu audio ads, voice overs and video ads for local businesses, in the language their customers speak.</span></span></li>
         </ul>
       </div>
     </div>
@@ -983,6 +1105,138 @@ a:focus-visible { outline: 3px solid var(--red-bright); outline-offset: 3px; }
   for (var j = 0; j < items.length; j++) {
     items[j].classList.add("reveal");
     io.observe(items[j]);
+  }
+})();
+</script>
+<script>
+(function () {
+  // Motion pass. Runs only when motion is allowed. The page reads the same without it: all text stays in place, and each step only adds classes or wraps words.
+  var root = document.documentElement;
+  if (!window.matchMedia || window.matchMedia("(prefers-reduced-motion: reduce)").matches) { return; }
+  if (!window.requestAnimationFrame) { return; }
+  var canHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  var hasIO = "IntersectionObserver" in window;
+
+  // 1. Scroll progress bar along the top edge.
+  var bar = document.createElement("div");
+  bar.className = "scroll-progress";
+  bar.setAttribute("aria-hidden", "true");
+  document.body.appendChild(bar);
+  var progressQueued = false;
+  function paintProgress() {
+    progressQueued = false;
+    var max = root.scrollHeight - window.innerHeight;
+    var p = max > 0 ? Math.min(1, Math.max(0, window.pageYOffset / max)) : 0;
+    bar.style.transform = "scaleX(" + p.toFixed(4) + ")";
+  }
+  function queueProgress() {
+    if (!progressQueued) { progressQueued = true; window.requestAnimationFrame(paintProgress); }
+  }
+  window.addEventListener("scroll", queueProgress, { passive: true });
+  window.addEventListener("resize", queueProgress);
+  paintProgress();
+
+  // 2. Headline: each word rises in on its own. Text is split into word spans; spaces and letters stay the same.
+  var h1 = document.querySelector(".hero h1");
+  if (h1) {
+    var words = h1.textContent.split(" ");
+    h1.textContent = "";
+    for (var w = 0; w < words.length; w++) {
+      if (w > 0) { h1.appendChild(document.createTextNode(" ")); }
+      var outer = document.createElement("span");
+      outer.className = "w";
+      var inner = document.createElement("span");
+      inner.className = "wi";
+      inner.style.setProperty("--i", String(w));
+      inner.textContent = words[w];
+      outer.appendChild(inner);
+      h1.appendChild(outer);
+    }
+  }
+
+  // 3. Keyword strip: a copy is placed after the first so the loop joins without a gap.
+  var track = document.querySelector(".marquee .mq-track");
+  if (track) {
+    var copy = track.cloneNode(true);
+    copy.setAttribute("aria-hidden", "true");
+    track.parentNode.appendChild(copy);
+    track.parentNode.parentNode.classList.add("mq-on");
+  }
+
+  // 4. Count-up on the three real hero figures. Each one counts to the number already written in the page. Figure spaces keep the width the same while it counts, so the text beside it does not move.
+  var counts = document.querySelectorAll(".count");
+  function countDec(el) { return parseInt(el.getAttribute("data-dec") || "0", 10); }
+  function countWidth(el) { return parseFloat(el.getAttribute("data-to")).toFixed(countDec(el)).length; }
+  function countText(value, el) {
+    var text = value.toFixed(countDec(el));
+    while (text.length < countWidth(el)) { text = "\u2007" + text; }
+    return text;
+  }
+  function countUp(el) {
+    var to = parseFloat(el.getAttribute("data-to"));
+    var start = null;
+    var span = 1300;
+    function step(ts) {
+      if (start === null) { start = ts; }
+      var t = Math.min(1, (ts - start) / span);
+      var eased = 1 - Math.pow(1 - t, 3);
+      el.textContent = t < 1 ? countText(to * eased, el) : to.toFixed(countDec(el));
+      if (t < 1) { window.requestAnimationFrame(step); }
+    }
+    window.requestAnimationFrame(step);
+  }
+  if (counts.length && hasIO) {
+    for (var c0 = 0; c0 < counts.length; c0++) { counts[c0].textContent = countText(0, counts[c0]); }
+    var countIO = new IntersectionObserver(function (entries, observer) {
+      for (var i = 0; i < entries.length; i++) {
+        if (entries[i].isIntersecting) {
+          countUp(entries[i].target);
+          observer.unobserve(entries[i].target);
+        }
+      }
+    }, { threshold: 0.6 });
+    for (var c = 0; c < counts.length; c++) { countIO.observe(counts[c]); }
+  }
+
+  // 5. Cards rise in as they reach the screen, with a short stagger inside each group. Groups are only marked when the page already runs the reveal script.
+  var groups = ".svc, .zones li, .how-steps li, .faq-item, .chips li, .contact-list > div, .bio-block, .idcard";
+  var cards = document.querySelectorAll(groups);
+  for (var k = 0; k < cards.length; k++) {
+    var el = cards[k];
+    var sib = el.parentNode ? el.parentNode.children : [el];
+    var idx = Array.prototype.indexOf.call(sib, el);
+    el.style.setProperty("--i", String(idx % 6));
+    el.classList.add("rv");
+    if (canHover && (el.matches(".svc") || el.matches(".how-steps li"))) { el.classList.add("tilt"); }
+  }
+  if (root.classList.contains("js-reveal") && hasIO && cards.length) {
+    var cardIO = new IntersectionObserver(function (entries, observer) {
+      for (var i = 0; i < entries.length; i++) {
+        if (entries[i].isIntersecting) {
+          entries[i].target.classList.add("is-in");
+          observer.unobserve(entries[i].target);
+        }
+      }
+    }, { threshold: 0, rootMargin: "0px 0px -4% 0px" });
+    for (var m = 0; m < cards.length; m++) { cardIO.observe(cards[m]); }
+  } else {
+    for (var n = 0; n < cards.length; n++) { cards[n].classList.remove("rv"); }
+  }
+
+  // 6. Pointer tilt and light on cards, mouse screens only.
+  if (canHover) {
+    var tilters = document.querySelectorAll(".tilt");
+    for (var t = 0; t < tilters.length; t++) {
+      tilters[t].addEventListener("pointermove", function (e) {
+        var r = this.getBoundingClientRect();
+        var x = (e.clientX - r.left) / r.width;
+        var y = (e.clientY - r.top) / r.height;
+        this.style.setProperty("--mx", (x * 100).toFixed(1) + "%");
+        this.style.setProperty("--my", (y * 100).toFixed(1) + "%");
+        this.style.transform = "perspective(800px) rotateX(" + ((0.5 - y) * 6).toFixed(2) + "deg) rotateY(" + ((x - 0.5) * 6).toFixed(2) + "deg)";
+      });
+      tilters[t].addEventListener("pointerleave", function () { this.style.transform = ""; });
+    }
   }
 })();
 </script>
